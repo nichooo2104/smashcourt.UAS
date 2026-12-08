@@ -1,0 +1,12 @@
+# Upload pengguna (kecuali .gitkeep dan .htaccess)
+assets/uploads/lapangan/*
+!assets/uploads/lapangan/.gitkeep
+assets/uploads/pembayaran/*
+!assets/uploads/pembayaran/.gitkeep
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
