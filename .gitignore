@@ -8,5 +8,6 @@ assets/uploads/pembayaran/*
 .DS_Store
 Thumbs.db
 *.log
+*.zip
 .vscode/
 .idea/

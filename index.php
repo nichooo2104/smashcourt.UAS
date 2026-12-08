@@ -84,6 +84,25 @@ require ROOT_PATH . '/includes/header.php';
     object-fit: cover;
     border-radius: 12px 12px 0 0;
   }
+  @media (max-width: 991.98px) {
+    .sc-landing-nav {
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .sc-landing-nav .navbar-collapse {
+      margin-top: 12px;
+      padding: 12px 0 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .sc-landing-nav .nav-link {
+      padding: 10px 4px;
+    }
+    .sc-hero {
+      padding: 108px 0 64px;
+    }
+  }
 </style>
 
 <!-- Navbar Publik -->
@@ -111,14 +130,14 @@ require ROOT_PATH . '/includes/header.php';
         <li class="nav-item"><a class="nav-link" href="#fasilitas">Fasilitas</a></li>
         <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
       </ul>
-      <div class="d-flex align-items-center gap-2">
+      <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
         <?php if ($user): ?>
-          <a href="<?= e(url('modules/dashboard/index.php')) ?>" class="btn btn-primary">
+          <a href="<?= e(url('modules/dashboard/index.php')) ?>" class="btn btn-primary w-100 w-lg-auto">
             <i class="bi bi-grid-1x2-fill"></i> Ke Dashboard
           </a>
         <?php else: ?>
-          <a href="<?= e(url('modules/auth/login.php')) ?>" class="btn btn-outline-light border-opacity-25">Masuk</a>
-          <a href="<?= e(url('modules/auth/register.php')) ?>" class="btn btn-primary">Daftar Member</a>
+          <a href="<?= e(url('modules/auth/login.php')) ?>" class="btn btn-outline-light border-opacity-25 flex-fill flex-lg-grow-0">Masuk</a>
+          <a href="<?= e(url('modules/auth/register.php')) ?>" class="btn btn-primary flex-fill flex-lg-grow-0">Daftar Member</a>
         <?php endif; ?>
       </div>
     </div>
@@ -491,6 +510,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }, { threshold: 0.12 });
   document.querySelectorAll('.sc-reveal').forEach((el) => observer.observe(el));
+
+  const navMenu = document.getElementById('landingNavMenu');
+  if (navMenu) {
+    navMenu.querySelectorAll('.nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        const bsCollapse = bootstrap.Collapse.getInstance(navMenu);
+        if (bsCollapse) bsCollapse.hide();
+      });
+    });
+  }
 });
 </script>
 HTML;
