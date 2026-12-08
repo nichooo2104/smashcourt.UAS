@@ -94,7 +94,7 @@ function attempt_login(PDO $pdo, string $email, string $password, bool $remember
         $upd->execute([$hashedToken, $user['id']]);
         setcookie('smashcourt_remember', $rawToken, [
             'expires'  => time() + (86400 * 14),
-            'path'     => '/smashcourt/',
+            'path'     => COOKIE_PATH,
             'httponly' => true,
             'samesite' => 'Lax',
         ]);

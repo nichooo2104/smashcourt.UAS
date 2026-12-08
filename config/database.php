@@ -3,11 +3,25 @@
  * Konfigurasi Koneksi Database PDO (MySQL / MariaDB)
  */
 
-define('DB_HOST', '127.0.0.1');
-define('DB_PORT', '3306');
-define('DB_NAME', 'smashcourt');
-define('DB_USER', 'root');
-define('DB_PASS', '');
+$httpHost = strtolower($_SERVER['HTTP_HOST'] ?? '');
+$isLocal = PHP_SAPI === 'cli'
+    || str_contains($httpHost, 'localhost')
+    || str_contains($httpHost, '127.0.0.1');
+
+if ($isLocal) {
+    define('DB_HOST', '127.0.0.1');
+    define('DB_PORT', '3306');
+    define('DB_NAME', 'smashcourt');
+    define('DB_USER', 'root');
+    define('DB_PASS', '');
+} else {
+    // Konfigurasi Hosting (InfinityFree)
+    define('DB_HOST', 'sql113.infinityfree.com');
+    define('DB_PORT', '3306');
+    define('DB_NAME', 'if0_43646323_smashcourt');
+    define('DB_USER', 'if0_43646323');
+    define('DB_PASS', 'ISI_PASSWORD_MYSQL_ANDA');
+}
 define('DB_CHARSET', 'utf8mb4');
 
 function get_pdo(): PDO

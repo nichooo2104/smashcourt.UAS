@@ -3,10 +3,22 @@
  * Konfigurasi Utama Aplikasi SmashCourt
  */
 
+// Deteksi BASE_URL dan COOKIE_PATH otomatis (mendukung subfolder localhost & root domain hosting)
+$docRoot = str_replace('\\', '/', realpath($_SERVER['DOCUMENT_ROOT'] ?? '') ?: '');
+$appRoot = str_replace('\\', '/', realpath(dirname(__DIR__)) ?: dirname(__DIR__));
+$detectedBase = '';
+if ($docRoot !== '' && str_starts_with(strtolower($appRoot), strtolower($docRoot))) {
+    $detectedBase = rtrim(substr($appRoot, strlen($docRoot)), '/');
+}
+
+define('BASE_URL', $detectedBase);
+define('COOKIE_PATH', ($detectedBase !== '' ? $detectedBase : '') . '/');
+define('ROOT_PATH', dirname(__DIR__));
+
 if (session_status() === PHP_SESSION_NONE) {
     session_set_cookie_params([
         'lifetime' => 0,
-        'path'     => '/smashcourt/',
+        'path'     => COOKIE_PATH,
         'httponly' => true,
         'samesite' => 'Lax',
     ]);
@@ -17,8 +29,6 @@ date_default_timezone_set('Asia/Jakarta');
 
 define('APP_NAME', 'SmashCourt');
 define('APP_TAGLINE', 'Sistem Manajemen & Booking Lapangan Badminton Modern');
-define('BASE_URL', '/smashcourt');
-define('ROOT_PATH', dirname(__DIR__));
 define('UPLOAD_PATH', ROOT_PATH . '/assets/uploads');
 define('MAX_UPLOAD_SIZE', 2 * 1024 * 1024); // 2 MB
 define('BOOKING_EXPIRE_HOURS', 2);

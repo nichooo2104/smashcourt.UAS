@@ -6,7 +6,10 @@
 function url(string $path = ''): string
 {
     $path = ltrim($path, '/');
-    return BASE_URL . ($path !== '' ? '/' . $path : '');
+    if ($path === '') {
+        return BASE_URL !== '' ? BASE_URL : '/';
+    }
+    return BASE_URL . '/' . $path;
 }
 
 function asset(string $path): string

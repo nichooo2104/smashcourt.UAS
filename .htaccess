@@ -1,4 +1,1 @@
 Options -Indexes
-ErrorDocument 403 /smashcourt/errors/403.php
-ErrorDocument 404 /smashcourt/errors/404.php
-
